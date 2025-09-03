@@ -44,9 +44,9 @@ router.post('/signin', (req, res, next) => {
  return next(error)
  }
  const dbUser = result.rows[0]
+
  compare(user.password, dbUser.password, (err, isMatch) => {
  if (err) return next(err)
-
  if (!isMatch) {
  const error = new Error('Invalid password')
  error.status = 401

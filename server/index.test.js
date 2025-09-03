@@ -1,7 +1,6 @@
 import { expect } from "chai"
 import { initializeTestDb, insertTestUser, getToken } from './helper/test.js'
 
-// --------------------- BASIC TASK TESTS ---------------------
 describe("Testing basic database functionality", () => {
   const token = getToken({ email: "foo@test.com" })
 
@@ -57,7 +56,6 @@ describe("Testing basic database functionality", () => {
   })
 })
 
-// --------------------- USER MANAGEMENT TESTS ---------------------
 describe("Testing user management", () => {
   const user = { email: "foo2@test.com", password: "password123" }
 
@@ -91,7 +89,6 @@ describe("Testing user management", () => {
   })
 })
 
-// --------------------- AUTH + TASK CREATION ---------------------
 describe("Testing basic database functionality with auth", () => {
   let token = null
   const testUser = { email: "foo@foo.com", password: "password123" }

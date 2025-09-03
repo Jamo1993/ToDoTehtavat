@@ -4,20 +4,19 @@ import {Router} from 'express'
 
 const router = Router()
 
-router.get('/', (req, res) => {
- pool.query('SELECT * FROM task', (err, result) => {
- if (err) {
- return next (err)
- }
- res.status(200).json(result.rows || [])
- })
+router.get('/', (req, res, next) => {
+  pool.query('SELECT * FROM task', (err, result) => {
+    if (err) return next(err)
+    res.status(200).json(result.rows || [])
+  })
 })
+
 
 
 
 router.post('/create', auth,(req, res,next) => {
  const { task } = req.body
- if (!task || !task.description) {
+ if (!task ||!task.description) {
  return res.status(400).json({error: 'Task is required'})
  }
 
