@@ -27,7 +27,9 @@ function App() {
   const addTask = () => {
     if (!task.trim()) return;
     const headers = { headers: { Authorization: user.token } };
-    const newTask = { description: task };
+    
+    const newTask = { task: { description: task } };
+
     axios.post(url + "/create", newTask, headers)
       .then(response => {
         setTasks([...tasks, response.data]);

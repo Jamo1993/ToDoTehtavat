@@ -25,7 +25,7 @@ export default function Authentication({ authenticationMode }) {
     } catch (err) {
       setError(err?.response?.data?.error?.message || "An error occurred");
     }
-  };
+  }
 
   return (
     <div>
